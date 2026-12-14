@@ -1,17 +1,713 @@
-<html>
-    <head>
-        <meta charset="UTF-8">
-        <title>Bootstrap</title>
-        <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
-<script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous"></script>
-    </head>
+<!doctype html>
+<html lang="pt" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Biblioteca do Bairro — Bootstrap 5.3</title>
 
-    <body>
-        <h1>Bootstrap</h1>
-        <p>Bootstrap é um framework front-end de código aberto para desenvolvimento de sites e aplicações web. Ele contém templates de design 
-        baseados em HTML e CSS para tipografia, formulários, botões, navegação e outros componentes de interface, bem como extensões JavaScript opcionais.</p>
-        <p>Bootstrap é o framework front-end mais popular do mundo, com mais de 20 milhões de downloads.</p>
-        <p>Bootstrap foi criado por Mark Otto e Jacob Thornton no Twitter como uma ferramenta interna para padronizar a interface de ferramentas internas. Em agosto de 2011, foi lançado como um projeto de código aberto no GitHub.</p>
-        <p>O Bootstrap é mantido por uma equipe de desenvolvedores do Twitter e é licenciado sob a licença MIT.</p>       
-    </body>
+  <!-- Google Fonts (Módulo 08) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5.3.8 CSS & Bootstrap Icons (Módulos 01 e 08) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <!-- CSS Personalizado -->
+  <link rel="stylesheet" href="estilos.css">
+
+  <!-- Aplicar tema guardado antes de renderizar a página -->
+  <script>
+    const temaGuardado = localStorage.getItem("tema-biblioteca");
+    if (temaGuardado) document.documentElement.dataset.bsTheme = temaGuardado;
+  </script>
+</head>
+<body>
+
+  <!-- MÓDULO 05: Navbar Responsiva -->
+  <nav class="navbar navbar-expand-lg bg-body-tertiary border-bottom sticky-top">
+    <div class="container">
+      <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="#inicio">
+        <i class="bi bi-book-half text-primary" aria-hidden="true"></i>
+        <span>Biblioteca do Bairro</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal"
+        aria-controls="menuPrincipal" aria-expanded="false" aria-label="Abrir menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="menuPrincipal">
+        <div class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+          <a class="nav-link active" aria-current="page" href="#inicio">Início</a>
+          <a class="nav-link" href="#catalogo">Catálogo</a>
+          <a class="nav-link" href="#eventos">Eventos</a>
+          <a class="nav-link" href="#sobre">Sobre &amp; FAQ</a>
+          <a class="nav-link" href="#inscricao">Inscrição</a>
+          <button id="tema" type="button" class="btn btn-outline-secondary btn-sm ms-lg-3 mt-2 mt-lg-0" aria-label="Alternar tema claro ou escuro">
+            <i class="bi bi-moon-stars" aria-hidden="true"></i>
+            <span class="ms-1">Mudar tema</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MÓDULOS 01 e 03: Faixa de Destaque e Utilitários -->
+  <header id="inicio" class="hero-banner py-5 border-bottom">
+    <div class="container text-center">
+      <p class="text-uppercase small fw-semibold text-body-secondary mb-2">Desde 1987 · Leitura e Comunidade</p>
+      <h1 class="display-4 fw-bold mb-3">Biblioteca do Bairro</h1>
+      <p class="lead text-body-secondary mx-auto mb-4" style="max-width: 620px;">
+        Livros, eventos culturais e espaços de estudo abertos a toda a comunidade.
+      </p>
+      <div class="d-flex justify-content-center gap-2 flex-wrap">
+        <a class="btn btn-primary btn-lg" href="#catalogo">
+          <i class="bi bi-collection me-2" aria-hidden="true"></i>Ver catálogo
+        </a>
+        <a class="btn btn-outline-primary btn-lg" href="#inscricao">
+          <i class="bi bi-pencil-square me-2" aria-hidden="true"></i>Clube de leitura
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container py-4">
+
+    <!-- MÓDULO 05: Breadcrumb -->
+    <nav aria-label="breadcrumb" class="mb-3">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="#inicio">Início</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Portal da Biblioteca</li>
+      </ol>
+    </nav>
+
+    <!-- MÓDULO 04: Alerta de Aviso -->
+    <div class="alert alert-warning d-flex align-items-center gap-2 mb-4" role="alert">
+      <i class="bi bi-exclamation-triangle-fill" aria-hidden="true"></i>
+      <div><strong>Aviso:</strong> 1 de dezembro, feriado — a biblioteca encontra-se encerrada.</div>
+    </div>
+
+    <!-- MÓDULOS 02, 03, 05 e 07: Grelha 8 + 4, Carrossel, List-Group e Imagem Responsiva -->
+    <section class="row g-4 align-items-start mb-5">
+      <div class="col-12 col-lg-8">
+        <h2 class="h4 mb-3">Destaques da Semana</h2>
+
+        <!-- Carrossel (Módulo 07 Extra) -->
+        <div id="carrosselDestaques" class="carousel slide rounded overflow-hidden shadow-sm mb-4" data-bs-ride="carousel">
+          <div class="carousel-indicators">
+            <button type="button" data-bs-target="#carrosselDestaques" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Destaque 1"></button>
+            <button type="button" data-bs-target="#carrosselDestaques" data-bs-slide-to="1" aria-label="Destaque 2"></button>
+            <button type="button" data-bs-target="#carrosselDestaques" data-bs-slide-to="2" aria-label="Destaque 3"></button>
+          </div>
+          <div class="carousel-inner">
+            <div class="carousel-item active">
+              <img src="https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&fit=crop&w=1000&q=80" class="d-block w-100" alt="Sala principal com estantes de madeira">
+              <div class="carousel-caption bg-dark bg-opacity-75 rounded p-3">
+                <h3 class="h5 mb-1">Nova Coleção de Literatura Portuguesa</h3>
+                <p class="small mb-0">Mais de 120 títulos clássicos e contemporâneos disponíveis para requisição.</p>
+              </div>
+            </div>
+            <div class="carousel-item">
+              <img src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=1000&q=80" class="d-block w-100" alt="Livros empilhados sobre mesa de leitura">
+              <div class="carousel-caption bg-dark bg-opacity-75 rounded p-3">
+                <h3 class="h5 mb-1">Clube de Leitura Mensal</h3>
+                <p class="small mb-0">Encontros todos os sábados de manhã para debater obras escolhidas pelos leitores.</p>
+              </div>
+            </div>
+            <div class="carousel-item">
+              <img src="https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=1000&q=80" class="d-block w-100" alt="Espaço silencioso de estudo">
+              <div class="carousel-caption bg-dark bg-opacity-75 rounded p-3">
+                <h3 class="h5 mb-1">Sala de Estudo com Wi-Fi Gratuito</h3>
+                <p class="small mb-0">Postos individuais equipados para leitura, investigação e trabalho académico.</p>
+              </div>
+            </div>
+          </div>
+          <button class="carousel-control-prev" type="button" data-bs-target="#carrosselDestaques" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Anterior</span>
+          </button>
+          <button class="carousel-control-next" type="button" data-bs-target="#carrosselDestaques" data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Seguinte</span>
+          </button>
+        </div>
+
+        <!-- Imagem visível apenas a partir de md (Módulo 03) -->
+        <img class="d-none d-md-block img-fluid rounded shadow-sm"
+          src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=1000&q=80"
+          alt="Estantes da biblioteca organizadas por secção">
+      </div>
+
+      <!-- Barra lateral: Horário em list-group (Módulos 02, 03 e 05) -->
+      <aside class="col-12 col-lg-4">
+        <div class="bg-warning-subtle p-3 rounded border border-warning-subtle mb-3">
+          <h2 class="h5 mb-2 d-flex align-items-center gap-2">
+            <i class="bi bi-clock" aria-hidden="true"></i>
+            <span>Horário de Funcionamento</span>
+          </h2>
+          <p class="small text-body-secondary mb-3">Entrada livre durante todo o período de abertura.</p>
+          <ul class="list-group">
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+              <span>Seg. a sex.</span>
+              <span class="fw-semibold">9h – 19h</span>
+            </li>
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+              <span>Sábado</span>
+              <span class="fw-semibold">10h – 13h</span>
+            </li>
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+              <span>Domingo</span>
+              <span class="badge text-bg-danger">Fechado</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-body">
+            <h3 class="h6 fw-bold">Localização</h3>
+            <p class="small text-body-secondary mb-2">Rua das Flores, 12 — Centro</p>
+            <p class="small mb-0 fst-italic">Acesso próximo ao transporte público e estacionamento gratuito.</p>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <hr class="my-5">
+
+    <!-- MÓDULOS 04, 05 e 07: Catálogo com 6 Cartões, Badges, Paginação e Modais -->
+    <section id="catalogo" class="mb-5">
+      <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2 mb-4">
+        <div>
+          <h2 class="h3 mb-1">Catálogo de Livros</h2>
+          <p class="text-body-secondary mb-0">Consulte a disponibilidade e a localização na estante antes de reservar.</p>
+        </div>
+        <span class="badge text-bg-secondary align-self-start align-self-md-center">6 títulos em destaque</span>
+      </div>
+
+      <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+        <!-- Livro 1 -->
+        <div class="col">
+          <div class="card h-100">
+            <img class="card-img-top" src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&w=600&q=80" alt="Capa do livro Os Maias">
+            <div class="card-body d-flex flex-column">
+              <div class="d-flex justify-content-between align-items-start gap-2 mb-1">
+                <h3 class="card-title h5 mb-0">Os Maias</h3>
+                <span class="badge rounded-pill text-bg-success">Novo</span>
+              </div>
+              <p class="card-text text-body-secondary mb-3">Eça de Queirós, 1888</p>
+              <div class="mt-auto d-flex gap-2">
+                <a class="btn btn-primary" href="#inscricao">Reservar</a>
+                <button class="btn btn-outline-primary" type="button" data-bs-toggle="modal" data-bs-target="#modal-maias">Ver detalhes</button>
+              </div>
+            </div>
+            <div class="card-footer small text-body-secondary">
+              <i class="bi bi-bookmark me-1" aria-hidden="true"></i>Estante B3
+            </div>
+          </div>
+        </div>
+
+        <!-- Livro 2 -->
+        <div class="col">
+          <div class="card h-100">
+            <img class="card-img-top" src="https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=600&q=80" alt="Capa do livro Mensagem">
+            <div class="card-body d-flex flex-column">
+              <div class="d-flex justify-content-between align-items-start gap-2 mb-1">
+                <h3 class="card-title h5 mb-0">Mensagem</h3>
+                <span class="badge rounded-pill text-bg-primary">Disponível</span>
+              </div>
+              <p class="card-text text-body-secondary mb-3">Fernando Pessoa, 1934</p>
+              <div class="mt-auto d-flex gap-2">
+                <a class="btn btn-primary" href="#inscricao">Reservar</a>
+                <button class="btn btn-outline-primary" type="button" data-bs-toggle="modal" data-bs-target="#modal-mensagem">Ver detalhes</button>
+              </div>
+            </div>
+            <div class="card-footer small text-body-secondary">
+              <i class="bi bi-bookmark me-1" aria-hidden="true"></i>Estante A1
+            </div>
+          </div>
+        </div>
+
+        <!-- Livro 3 -->
+        <div class="col">
+          <div class="card h-100">
+            <img class="card-img-top" src="https://images.unsplash.com/photo-1589829085413-56de8ae18c73?auto=format&fit=crop&w=600&q=80" alt="Capa do livro Memorial do Convento">
+            <div class="card-body d-flex flex-column">
+              <div class="d-flex justify-content-between align-items-start gap-2 mb-1">
+                <h3 class="card-title h5 mb-0">Memorial do Convento</h3>
+                <span class="badge rounded-pill text-bg-danger">Emprestado</span>
+              </div>
+              <p class="card-text text-body-secondary mb-3">José Saramago, 1982</p>
+              <div class="mt-auto d-flex gap-2">
+                <button class="btn btn-secondary" type="button" disabled>Indisponível</button>
+                <button class="btn btn-outline-primary" type="button" data-bs-toggle="modal" data-bs-target="#modal-memorial">Ver detalhes</button>
+              </div>
+            </div>
+            <div class="card-footer small text-body-secondary">
+              <i class="bi bi-bookmark me-1" aria-hidden="true"></i>Estante B1
+            </div>
+          </div>
+        </div>
+
+        <!-- Livro 4 -->
+        <div class="col">
+          <div class="card h-100">
+            <img class="card-img-top" src="https://images.unsplash.com/photo-1543002588-bfa74002ed7e?auto=format&fit=crop&w=600&q=80" alt="Capa do livro Amor de Perdição">
+            <div class="card-body d-flex flex-column">
+              <div class="d-flex justify-content-between align-items-start gap-2 mb-1">
+                <h3 class="card-title h5 mb-0">Amor de Perdição</h3>
+                <span class="badge rounded-pill text-bg-primary">Disponível</span>
+              </div>
+              <p class="card-text text-body-secondary mb-3">Camilo Castelo Branco, 1862</p>
+              <div class="mt-auto d-flex gap-2">
+                <a class="btn btn-primary" href="#inscricao">Reservar</a>
+                <button class="btn btn-outline-primary" type="button" data-bs-toggle="modal" data-bs-target="#modal-amor">Ver detalhes</button>
+              </div>
+            </div>
+            <div class="card-footer small text-body-secondary">
+              <i class="bi bi-bookmark me-1" aria-hidden="true"></i>Estante B2
+            </div>
+          </div>
+        </div>
+
+        <!-- Livro 5 -->
+        <div class="col">
+          <div class="card h-100">
+            <img class="card-img-top" src="https://images.unsplash.com/photo-1532012197267-da84d127e765?auto=format&fit=crop&w=600&q=80" alt="Capa do livro Peregrinação">
+            <div class="card-body d-flex flex-column">
+              <div class="d-flex justify-content-between align-items-start gap-2 mb-1">
+                <h3 class="card-title h5 mb-0">Peregrinação</h3>
+                <span class="badge rounded-pill text-bg-success">Novo</span>
+              </div>
+              <p class="card-text text-body-secondary mb-3">Fernão Mendes Pinto, 1614</p>
+              <div class="mt-auto d-flex gap-2">
+                <a class="btn btn-primary" href="#inscricao">Reservar</a>
+                <button class="btn btn-outline-primary" type="button" data-bs-toggle="modal" data-bs-target="#modal-peregrinacao">Ver detalhes</button>
+              </div>
+            </div>
+            <div class="card-footer small text-body-secondary">
+              <i class="bi bi-bookmark me-1" aria-hidden="true"></i>Estante C4
+            </div>
+          </div>
+        </div>
+
+        <!-- Livro 6 -->
+        <div class="col">
+          <div class="card h-100">
+            <img class="card-img-top" src="https://images.unsplash.com/photo-1476275466078-4007374efbbe?auto=format&fit=crop&w=600&q=80" alt="Capa do livro Os Lusíadas">
+            <div class="card-body d-flex flex-column">
+              <div class="d-flex justify-content-between align-items-start gap-2 mb-1">
+                <h3 class="card-title h5 mb-0">Os Lusíadas</h3>
+                <span class="badge rounded-pill text-bg-danger">Emprestado</span>
+              </div>
+              <p class="card-text text-body-secondary mb-3">Luís de Camões, 1572</p>
+              <div class="mt-auto d-flex gap-2">
+                <button class="btn btn-secondary" type="button" disabled>Indisponível</button>
+                <button class="btn btn-outline-primary" type="button" data-bs-toggle="modal" data-bs-target="#modal-lusiadas">Ver detalhes</button>
+              </div>
+            </div>
+            <div class="card-footer small text-body-secondary">
+              <i class="bi bi-bookmark me-1" aria-hidden="true"></i>Estante A2
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Paginação visual (Módulo 05) -->
+      <nav aria-label="Paginação do catálogo" class="mt-4">
+        <ul class="pagination justify-content-center mb-0">
+          <li class="page-item disabled"><a class="page-link" href="#catalogo" tabindex="-1" aria-disabled="true">Anterior</a></li>
+          <li class="page-item active" aria-current="page"><a class="page-link" href="#catalogo">1</a></li>
+          <li class="page-item"><a class="page-link" href="#catalogo">2</a></li>
+          <li class="page-item"><a class="page-link" href="#catalogo">3</a></li>
+          <li class="page-item"><a class="page-link" href="#catalogo">Seguinte</a></li>
+        </ul>
+      </nav>
+    </section>
+
+    <hr class="my-5">
+
+    <!-- MÓDULOS 02, 04 e PROJETO FINAL: Eventos em Cartões e Tabela -->
+    <section id="eventos" class="mb-5">
+      <h2 class="h3 mb-1">Eventos e Programação Cultural</h2>
+      <p class="text-body-secondary mb-4">Atividades gratuitas para todas as idades mediante inscrição prévia.</p>
+
+      <!-- 3 Eventos em Grelha (Módulo 02 e 04) -->
+      <div class="row g-4 mb-4">
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="card h-100">
+            <div class="card-body d-flex flex-column">
+              <div class="d-flex justify-content-between align-items-start mb-2">
+                <span class="badge text-bg-primary">Infantil</span>
+                <small class="text-body-secondary">Sábado, 10h30</small>
+              </div>
+              <h3 class="card-title h5">Hora do Conto</h3>
+              <p class="card-text text-body-secondary">Leitura dramatizada de contos tradicionais portugueses para crianças dos 4 aos 10 anos.</p>
+              <a class="btn btn-primary mt-auto" href="#inscricao">Inscrever-me</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="card h-100">
+            <div class="card-body d-flex flex-column">
+              <div class="d-flex justify-content-between align-items-start mb-2">
+                <span class="badge text-bg-success">Vagas abertas</span>
+                <small class="text-body-secondary">Quarta, 17h30</small>
+              </div>
+              <h3 class="card-title h5">Oficina de Escrita</h3>
+              <p class="card-text text-body-secondary">Exercícios práticos de narrativa curta e construção de personagens para iniciantes.</p>
+              <a class="btn btn-primary mt-auto" href="#inscricao">Inscrever-me</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="card h-100">
+            <div class="card-body d-flex flex-column">
+              <div class="d-flex justify-content-between align-items-start mb-2">
+                <span class="badge text-bg-info">Comunidade</span>
+                <small class="text-body-secondary">Sexta, 18h00</small>
+              </div>
+              <h3 class="card-title h5">Clube de Leitura</h3>
+              <p class="card-text text-body-secondary">Sessão aberta de debate literário sobre clássicos do século XIX e autores contemporâneos.</p>
+              <a class="btn btn-primary mt-auto" href="#inscricao">Inscrever-me</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tabela table-striped (Projeto Final) -->
+      <div class="table-responsive rounded border">
+        <table class="table table-striped table-hover align-middle mb-0">
+          <thead class="table-dark">
+            <tr>
+              <th scope="col">Atividade</th>
+              <th scope="col">Data e Hora</th>
+              <th scope="col">Sala</th>
+              <th scope="col">Estado</th>
+              <th scope="col" class="text-end">Ação</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="fw-semibold">Hora do Conto</td>
+              <td>Sábado, 10h30</td>
+              <td>Espaço Infantil</td>
+              <td><span class="badge text-bg-success">Inscrições abertas</span></td>
+              <td class="text-end"><a href="#inscricao" class="btn btn-sm btn-primary">Inscrever-me</a></td>
+            </tr>
+            <tr>
+              <td class="fw-semibold">Oficina de Escrita Criativa</td>
+              <td>Quarta-feira, 17h30</td>
+              <td>Sala Polivalente</td>
+              <td><span class="badge text-bg-success">Últimas vagas</span></td>
+              <td class="text-end"><a href="#inscricao" class="btn btn-sm btn-primary">Inscrever-me</a></td>
+            </tr>
+            <tr>
+              <td class="fw-semibold">Clube de Leitura: Clássicos</td>
+              <td>Sexta-feira, 18h00</td>
+              <td>Auditório</td>
+              <td><span class="badge text-bg-success">Inscrições abertas</span></td>
+              <td class="text-end"><a href="#inscricao" class="btn btn-sm btn-primary">Inscrever-me</a></td>
+            </tr>
+            <tr>
+              <td class="fw-semibold">Encontro com Autor Local</td>
+              <td>Dia 20, 16h00</td>
+              <td>Auditório</td>
+              <td><span class="badge text-bg-secondary">Lotação esgotada</span></td>
+              <td class="text-end"><button type="button" class="btn btn-sm btn-secondary" disabled>Esgotado</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <hr class="my-5">
+
+    <!-- MÓDULO 07 e PROJETO FINAL: Equipa e Accordion de 4 Perguntas Frequentes -->
+    <section id="sobre" class="mb-5">
+      <div class="row g-4 align-items-start">
+        <div class="col-12 col-lg-5">
+          <h2 class="h3 mb-3">Sobre &amp; Equipa</h2>
+          <p class="text-body-secondary">
+            Dispomos de mais de 14 000 volumes, sala de leitura geral, secção infantojuvenil e acesso gratuito à internet.
+          </p>
+          <div class="card">
+            <div class="card-header fw-semibold">Equipa Técnica</div>
+            <ul class="list-group list-group-flush">
+              <li class="list-group-item d-flex justify-content-between">
+                <span>Helena Martins</span>
+                <span class="text-body-secondary small">Direção e Acervo</span>
+              </li>
+              <li class="list-group-item d-flex justify-content-between">
+                <span>Tiago Ferreira</span>
+                <span class="text-body-secondary small">Atendimento e Empréstimos</span>
+              </li>
+              <li class="list-group-item d-flex justify-content-between">
+                <span>Sofia Almeida</span>
+                <span class="text-body-secondary small">Mediação Cultural</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="col-12 col-lg-7">
+          <h2 class="h3 mb-3">Perguntas Frequentes</h2>
+          <div class="accordion" id="faq">
+            <div class="accordion-item">
+              <h3 class="accordion-header">
+                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#p1" aria-expanded="true" aria-controls="p1">
+                  Posso renovar um livro?
+                </button>
+              </h3>
+              <div id="p1" class="accordion-collapse collapse show" data-bs-parent="#faq">
+                <div class="accordion-body">
+                  Sim, cada empréstimo pode ser renovado uma vez por mais 15 dias, presencialmente ou por e-mail, desde que não exista reserva pendente.
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <h3 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#p2" aria-expanded="false" aria-controls="p2">
+                  Quantos livros posso levar de cada vez?
+                </button>
+              </h3>
+              <div id="p2" class="accordion-collapse collapse" data-bs-parent="#faq">
+                <div class="accordion-body">
+                  Cada leitor inscrito pode requisitar até 3 livros em simultâneo por um prazo inicial de 15 dias.
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <h3 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#p3" aria-expanded="false" aria-controls="p3">
+                  Há acesso Wi-Fi gratuito nas salas de leitura?
+                </button>
+              </h3>
+              <div id="p3" class="accordion-collapse collapse" data-bs-parent="#faq">
+                <div class="accordion-body">
+                  Sim, a rede sem fios é gratuita e aberta a todos os utilizadores nas salas de estudo e leitura.
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <h3 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#p4" aria-expanded="false" aria-controls="p4">
+                  Como faço o cartão de leitor?
+                </button>
+              </h3>
+              <div id="p4" class="accordion-collapse collapse" data-bs-parent="#faq">
+                <div class="accordion-body">
+                  O cartão é gratuito e emitido na hora no balcão de atendimento, bastando apresentar um documento de identificação.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="my-5">
+
+    <!-- MÓDULO 06: Formulário de Inscrição com Validação Bootstrap -->
+    <section id="inscricao" class="mx-auto" style="max-width: 780px;">
+      <h2 class="h3 mb-1">Inscrição no Clube de Leitura</h2>
+      <p class="text-body-secondary mb-4">Preencha os dados abaixo para reservar lugar na próxima sessão ou solicitar um livro.</p>
+
+      <div id="alertaSucesso" class="alert alert-success d-none" role="alert">
+        Inscrição confirmada. Entraremos em contacto brevemente por e-mail.
+      </div>
+
+      <div class="card">
+        <div class="card-body p-4">
+          <form class="row g-3 needs-validation" novalidate>
+            <div class="col-12 col-md-6">
+              <label for="nome" class="form-label">Nome completo</label>
+              <input type="text" id="nome" name="nome" class="form-control" minlength="3" required>
+              <div class="invalid-feedback">Indique o seu nome completo (mínimo 3 caracteres).</div>
+            </div>
+
+            <div class="col-12 col-md-6">
+              <label for="email" class="form-label">E-mail</label>
+              <input type="email" id="email" name="email" class="form-control" placeholder="nome@exemplo.pt" required>
+              <div class="invalid-feedback">Indique um endereço de e-mail válido.</div>
+            </div>
+
+            <div class="col-12">
+              <label for="clube" class="form-label">Clube ou atividade</label>
+              <select id="clube" name="clube" class="form-select" required>
+                <option value="" selected disabled>Escolha uma opção...</option>
+                <option value="policial">Clube de Ficção Policial</option>
+                <option value="classicos">Clube de Clássicos Portugueses</option>
+                <option value="escrita">Oficina de Escrita Criativa</option>
+                <option value="conto">Hora do Conto (Infantil)</option>
+              </select>
+              <div class="invalid-feedback">Selecione um clube ou atividade da lista.</div>
+            </div>
+
+            <div class="col-12">
+              <label for="comentarios" class="form-label">Comentários ou sugestões de leitura</label>
+              <textarea id="comentarios" name="comentarios" class="form-control" rows="3" placeholder="Opcional"></textarea>
+            </div>
+
+            <div class="col-12">
+              <div class="form-check">
+                <input id="regras" type="checkbox" class="form-check-input" required>
+                <label for="regras" class="form-check-label">Li as regras do clube de leitura e aceito o regulamento.</label>
+                <div class="invalid-feedback">Tem de aceitar as regras do clube para concluir a inscrição.</div>
+              </div>
+            </div>
+
+            <div class="col-12 d-grid d-md-block pt-2">
+              <button type="submit" class="btn btn-primary px-4">Inscrever-me</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MÓDULO 07: Modais de Detalhes dos Livros -->
+  <div class="modal fade" id="modal-maias" tabindex="-1" aria-labelledby="titulo-maias" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title fs-5" id="titulo-maias">Os Maias</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+        </div>
+        <div class="modal-body">
+          <p class="mb-2"><strong>Autor:</strong> Eça de Queirós</p>
+          <p class="mb-2"><strong>Ano:</strong> 1888</p>
+          <p class="mb-3"><strong>Localização:</strong> Estante B3</p>
+          <p class="text-body-secondary mb-0">Obra-prima do realismo português que retrata a sociedade lisboeta do século XIX através da história da família Maia.</p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fechar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="modal-mensagem" tabindex="-1" aria-labelledby="titulo-mensagem" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title fs-5" id="titulo-mensagem">Mensagem</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+        </div>
+        <div class="modal-body">
+          <p class="mb-2"><strong>Autor:</strong> Fernando Pessoa</p>
+          <p class="mb-2"><strong>Ano:</strong> 1934</p>
+          <p class="mb-3"><strong>Localização:</strong> Estante A1</p>
+          <p class="text-body-secondary mb-0">Único livro em português publicado em vida por Fernando Pessoa, dividido em três partes simbólicas sobre a história de Portugal.</p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fechar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="modal-memorial" tabindex="-1" aria-labelledby="titulo-memorial" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title fs-5" id="titulo-memorial">Memorial do Convento</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+        </div>
+        <div class="modal-body">
+          <p class="mb-2"><strong>Autor:</strong> José Saramago</p>
+          <p class="mb-2"><strong>Ano:</strong> 1982</p>
+          <p class="mb-3"><strong>Localização:</strong> Estante B1</p>
+          <p class="text-body-secondary mb-0">Romance histórico que cruza a construção do Convento de Mafra com o sonho da passarola voadora de Bartolomeu de Gusmão.</p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fechar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="modal-amor" tabindex="-1" aria-labelledby="titulo-amor" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title fs-5" id="titulo-amor">Amor de Perdição</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+        </div>
+        <div class="modal-body">
+          <p class="mb-2"><strong>Autor:</strong> Camilo Castelo Branco</p>
+          <p class="mb-2"><strong>Ano:</strong> 1862</p>
+          <p class="mb-3"><strong>Localização:</strong> Estante B2</p>
+          <p class="text-body-secondary mb-0">Clássico do ultrarromantismo português centrado na paixão trágica entre Simão Botelho e Teresa de Albuquerque.</p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fechar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="modal-peregrinacao" tabindex="-1" aria-labelledby="titulo-peregrinacao" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title fs-5" id="titulo-peregrinacao">Peregrinação</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+        </div>
+        <div class="modal-body">
+          <p class="mb-2"><strong>Autor:</strong> Fernão Mendes Pinto</p>
+          <p class="mb-2"><strong>Ano:</strong> 1614</p>
+          <p class="mb-3"><strong>Localização:</strong> Estante C4</p>
+          <p class="text-body-secondary mb-0">Relato extraordinário das viagens e aventuras pelo Oriente no século XVI, combinando crónica e crítica social.</p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fechar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="modal-lusiadas" tabindex="-1" aria-labelledby="titulo-lusiadas" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title fs-5" id="titulo-lusiadas">Os Lusíadas</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+        </div>
+        <div class="modal-body">
+          <p class="mb-2"><strong>Autor:</strong> Luís de Camões</p>
+          <p class="mb-2"><strong>Ano:</strong> 1572</p>
+          <p class="mb-3"><strong>Localização:</strong> Estante A2</p>
+          <p class="text-body-secondary mb-0">Epopeia nacional em dez cantos que celebra a viagem marítima de Vasco da Gama até à Índia.</p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fechar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Rodapé -->
+  <footer class="bg-dark text-white py-4 mt-5">
+    <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
+      <div>
+        <strong>Biblioteca do Bairro</strong> · Rua das Flores, 12
+      </div>
+      <div class="small text-white-50">
+        Módulos 01 a 08 &amp; Projeto Final — Bootstrap 5.3
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap 5.3.8 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- JavaScript Personalizado -->
+  <script src="script.js"></script>
+</body>
 </html>

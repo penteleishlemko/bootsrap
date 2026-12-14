@@ -1,0 +1,57 @@
+:root {
+  --bs-primary: #23395B;
+  --bs-primary-rgb: 35, 57, 91;
+  --bs-link-color-rgb: 35, 57, 91;
+  --bs-body-font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+}
+
+[data-bs-theme="dark"] {
+  --bs-link-color-rgb: 155, 180, 220;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 76px;
+}
+
+h1, h2, h3, .navbar-brand {
+  font-family: "Lora", Georgia, serif;
+}
+
+.btn-primary {
+  --bs-btn-bg: #23395B;
+  --bs-btn-border-color: #23395B;
+  --bs-btn-hover-bg: #1A2B45;
+  --bs-btn-hover-border-color: #1A2B45;
+  --bs-btn-active-bg: #142237;
+  --bs-btn-active-border-color: #142237;
+}
+
+.btn-outline-primary {
+  --bs-btn-color: #23395B;
+  --bs-btn-border-color: #23395B;
+  --bs-btn-hover-bg: #23395B;
+  --bs-btn-hover-border-color: #23395B;
+}
+
+[data-bs-theme="dark"] .btn-outline-primary {
+  --bs-btn-color: #9BB4DC;
+  --bs-btn-border-color: #9BB4DC;
+  --bs-btn-hover-bg: #23395B;
+  --bs-btn-hover-border-color: #23395B;
+  --bs-btn-hover-color: #ffffff;
+}
+
+.hero-banner {
+  background-color: var(--bs-tertiary-bg);
+}
+
+.carousel-item img {
+  height: 360px;
+  object-fit: cover;
+}
+
+.card-img-top {
+  height: 210px;
+  object-fit: cover;
+}
